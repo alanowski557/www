@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Losowy Obrazek</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background-color: #f0f0f0;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>Losowy obrazek z internetu</h1>
+  <button onclick="pokazObrazek()">Pokaż obrazek</button>
+  <div id="miejsceNaObrazek"></div>
+
+  <script>
+    function pokazObrazek() {
+      const url = "https://source.unsplash.com/random/800x600";
+      const img = document.createElement("img");
+      img.src = url + "?t=" + new Date().getTime(); // unikalny URL, by uniknąć cache
+      img.alt = "Losowy obrazek";
+      const kontener = document.getElementById("miejsceNaObrazek");
+      kontener.innerHTML = "";
+      kontener.appendChild(img);
+    }
+  </script>
+</body>
+</html>
